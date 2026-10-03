@@ -1,6 +1,6 @@
 locals {
-# Using hardcoded version numbers instead of `var.talos_version` for rolling upgrades.
-# Using `var.talos_version` for each image would upgrade everything at once.
+  # Using hardcoded version numbers instead of `var.talos_version` for rolling upgrades.
+  # Using `var.talos_version` for each image would upgrade everything at once.
 
   # Controller Nodes
   controller_nodes = [
@@ -39,16 +39,17 @@ locals {
   # Worker Nodes
   worker_nodes = [
     {
-      name              = "talos-worker-01"
-      target_node       = "pve-prod-1"
-      vm_id             = 171
-      ip_address        = "10.0.0.171"
-      memory            = 16 * 1024
-      cores             = 12
-      disk_size         = 200
-      image             = "talos-1.13.0-nocloud-amd64.img"
-      add_longhorn_disk = true
-      hostpci_devices   = [
+      name               = "talos-worker-01"
+      target_node        = "pve-prod-1"
+      vm_id              = 171
+      ip_address         = "10.0.0.171"
+      memory             = 16 * 1024
+      cores              = 12
+      disk_size          = 200
+      image              = "talos-1.13.0-nocloud-amd64.img"
+      add_longhorn_disk  = true
+      longhorn_disk_size = 900
+      hostpci_devices = [
         {
           device  = "hostpci0"
           mapping = "igpu"
@@ -60,16 +61,17 @@ locals {
       ]
     },
     {
-      name              = "talos-worker-02"
-      target_node       = "pve-prod-2"
-      vm_id             = 172
-      ip_address        = "10.0.0.172"
-      memory            = 16 * 1024
-      cores             = 12
-      disk_size         = 200
-      image             = "talos-1.13.0-nocloud-amd64.img"
-      add_longhorn_disk = true
-      hostpci_devices   = [
+      name               = "talos-worker-02"
+      target_node        = "pve-prod-2"
+      vm_id              = 172
+      ip_address         = "10.0.0.172"
+      memory             = 16 * 1024
+      cores              = 12
+      disk_size          = 200
+      image              = "talos-1.13.0-nocloud-amd64.img"
+      add_longhorn_disk  = true
+      longhorn_disk_size = 900
+      hostpci_devices = [
         {
           device  = "hostpci0"
           mapping = "usb-host-controller"
@@ -77,15 +79,16 @@ locals {
       ]
     },
     {
-      name              = "talos-worker-03"
-      target_node       = "pve-prod-3"
-      vm_id             = 173
-      ip_address        = "10.0.0.173"
-      memory            = 16 * 1024
-      cores             = 12
-      disk_size         = 200
-      image             = "talos-1.13.0-nocloud-amd64.img"
-      add_longhorn_disk = true
+      name               = "talos-worker-03"
+      target_node        = "pve-prod-3"
+      vm_id              = 173
+      ip_address         = "10.0.0.173"
+      memory             = 16 * 1024
+      cores              = 12
+      disk_size          = 200
+      image              = "talos-1.13.0-nocloud-amd64.img"
+      add_longhorn_disk  = true
+      longhorn_disk_size = 900
       hostpci_devices = [
         {
           device  = "hostpci0"

@@ -48,7 +48,7 @@ resource "proxmox_virtual_environment_vm" "workers" {
       datastore_id = "longhorn"
       interface    = "scsi2"
       ssd          = true
-      size         = 900
+      size         = each.value.longhorn_disk_size
       backup       = false
     }
   }

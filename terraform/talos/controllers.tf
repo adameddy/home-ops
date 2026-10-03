@@ -13,7 +13,7 @@ resource "proxmox_virtual_environment_vm" "controllers" {
 
   agent {
     enabled = true
-    trim = true
+    trim    = true
     timeout = "3m"
   }
 

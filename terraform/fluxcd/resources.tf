@@ -82,7 +82,7 @@ resource "kubernetes_secret_v1" "sops_age" {
 
 # example from https://github.com/fluxcd/terraform-provider-flux/blob/main/examples/helm-install/main.tf
 resource "helm_release" "fluxcd" {
-  depends_on = [kubernetes_secret_v1.flux_git_credentials]
+  depends_on      = [kubernetes_secret_v1.flux_git_credentials]
   repository      = "https://fluxcd-community.github.io/helm-charts"
   chart           = "flux2"
   version         = "2.17.2"
@@ -103,5 +103,5 @@ resource "helm_release" "fluxcd_sync" {
   namespace       = "flux-system"
   upgrade_install = true
 
-  values     = [yamlencode(local.flux_sync_helm_values)]
+  values = [yamlencode(local.flux_sync_helm_values)]
 }
