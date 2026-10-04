@@ -20,12 +20,12 @@ This repository is my home Kubernetes cluster in a declarative state. [Terraform
 
 ### 1. Cluster Hardware
 
-| Name      | OS        | Processor | Memory    | OS Storage | Other Storage |
-| --------- | --------- | --------- | --------- | --------- | --------- |
-| pve-dev-1  | Proxmox | Intel Xeon E5-2620     | 128 GB | 480 GB   | -               |
-| pve-prod-1 | Proxmox | Intel Core i9-12900K   | 64 GB  | 2 x 1 TB | Longhorn - 1 TB |
-| pve-prod-2 | Proxmox | Intel Core i7-8700K    | 48 GB  | 500 GB   | Longhorn - 1 TB |
-| pve-prod-3 | Proxmox | Intel Core i5-14600K   | 64 GB  | 2 TB     | Longhorn - 1 TB |
+| Name      | OS        | Processor | Memory    | OS Storage | Other Storage | GPU |
+| --------- | --------- | --------- | --------- | --------- | --------- | --------- |
+| pve-prod-1 | Proxmox | Intel Core i9-12900K       | 64 GB  | 2 x 1 TB | Longhorn - 1 TB |                             |
+| pve-prod-2 | Proxmox | Intel Core i7-8700K        | 48 GB  | 500 GB   | Longhorn - 1 TB |                             |
+| pve-prod-3 | Proxmox | Intel Core i5-14600K       | 64 GB  | 2 TB     | Longhorn - 1 TB |                             |
+| pve-prod-4 | Proxmox | AMD Threadripper 3945WX    | 128 GB | 500 GB   | 500 GB          | RTX 4090, (2) RTX 5060 ti   |
 
 ### 2. Compute Layer
 
