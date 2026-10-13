@@ -17,7 +17,7 @@ resource "proxmox_virtual_environment_vm" "comfyui" {
   }
 
   memory {
-    dedicated = 32768
+    dedicated = 12288
   }
 
   disk {
@@ -76,19 +76,19 @@ resource "proxmox_virtual_environment_vm" "llm" {
   }
 
   cpu {
-    cores   = 8
+    cores   = 12
     sockets = 1
     type    = "host"
   }
 
   memory {
-    dedicated = 32768
+    dedicated = 98304
   }
 
   disk {
     datastore_id = "local-zfs"
     interface    = "scsi0"
-    size         = 50
+    size         = 200
   }
 
   hostpci {
