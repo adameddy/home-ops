@@ -82,7 +82,7 @@ resource "proxmox_virtual_environment_vm" "llm" {
   }
 
   memory {
-    dedicated = 98304
+    dedicated = 81920
   }
 
   disk {
