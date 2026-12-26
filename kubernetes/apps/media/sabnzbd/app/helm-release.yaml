@@ -29,6 +29,8 @@ spec:
                 sabnzbd.media.svc.cluster,
                 sabnzbd.media.svc.cluster.local,
                 sabnzbd.${PRIVATE_DOMAIN}
+              SABNZBD__VERIFY_XFF_HEADER: 1
+              SABNZBD__XFF_TRUSTED_HOSTS: 10.244.0.0/16
 
             probes:
               liveness: &probes
