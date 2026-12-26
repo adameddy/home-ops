@@ -32,3 +32,9 @@ $ tofu apply -replace="talos_machine_configuration_apply.cp_config_apply[2]"
 ### in this example the config for the [2] worker node is re-applied
 
 $ tofu apply -replace="talos_machine_configuration_apply.worker_config_apply[2]"
+
+## update expired certs
+
+$ tofu plan
+$ tofu apply
+$ sh update_configs.sh
